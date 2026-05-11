@@ -1,20 +1,20 @@
 <script setup lang="ts">
-const router = useRouter()
-const { t } = useI18n()
+const router = useRouter();
+const { t } = useI18n();
 useHead({
-  title: () => t('not-found'),
-})
+  title: () => t("not-found"),
+});
 </script>
 
 <template>
-  <main p="x4 y10" text="center teal-700 dark:gray-200">
-    <div text-4xl>
-      <div i-carbon-warning inline-block />
+  <main class="px-4 py-10 text-center text-teal-700 dark:text-gray-200">
+    <div class="text-4xl">
+      <ICarbonWarning class="inline-block" />
     </div>
     <RouterView />
     <div>
-      <button btn text-sm m="3 t8" @click="router.back()">
-        {{ t('button.back') }}
+      <button class="btn text-sm m-3 mt-8" @click="router.back()">
+        {{ t("button.back") }}
       </button>
     </div>
   </main>

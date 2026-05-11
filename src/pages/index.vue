@@ -1,37 +1,34 @@
 <script setup lang="ts">
 defineOptions({
-  name: 'IndexPage',
-})
-const user = useUserStore()
-const name = ref(user.savedName)
+  name: "IndexPage",
+});
+const user = useUserStore();
+const name = ref(user.savedName);
 
-const router = useRouter()
+const router = useRouter();
 function go() {
-  if (name.value)
-    router.push(`/hi/${encodeURIComponent(name.value)}`)
+  if (name.value) router.push(`/hi/${encodeURIComponent(name.value)}`);
 }
 
-const { t } = useI18n()
+const { t } = useI18n();
 useHead({
-  title: () => t('button.home'),
-})
+  title: () => t("button.home"),
+});
 </script>
 
 <template>
   <div>
-    <div text-4xl>
-      <div i-carbon-campsite inline-block />
+    <div class="text-4xl">
+      <ICarbonCampsite class="inline-block" />
     </div>
     <p>
-      <a rel="noreferrer" href="https://github.com/antfu/vitesse" target="_blank">
-        Vitesse
-      </a>
+      <a rel="noreferrer" href="https://github.com/antfu/vitesse" target="_blank"> Vitesse </a>
     </p>
     <p>
-      <em text-sm opacity-75>{{ t('intro.desc') }}</em>
+      <em class="text-sm opacity-75">{{ t("intro.desc") }}</em>
     </p>
 
-    <div py-4 />
+    <div class="py-4" />
 
     <TheInput
       v-model="name"
@@ -39,15 +36,11 @@ useHead({
       autocomplete="false"
       @keydown.enter="go"
     />
-    <label class="hidden" for="input">{{ t('intro.whats-your-name') }}</label>
+    <label class="hidden" for="input">{{ t("intro.whats-your-name") }}</label>
 
     <div>
-      <button
-        m-3 btn text-sm
-        :disabled="!name"
-        @click="go"
-      >
-        {{ t('button.go') }}
+      <button class="m-3 btn text-sm" :disabled="!name" @click="go">
+        {{ t("button.go") }}
       </button>
     </div>
   </div>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { modelValue } = defineModels<{
-  modelValue: string
-}>()
+  modelValue: string;
+}>();
 </script>
 
 <template>
@@ -10,11 +10,6 @@ const { modelValue } = defineModels<{
     v-model="modelValue"
     v-bind="$attrs"
     type="text"
-    p="x-4 y-2"
-    w="250px"
-    text="center"
-    bg="transparent"
-    border="~ rounded gray-200 dark:gray-700"
-    outline="none active:none"
-  >
+    class="px-4 py-2 w-62.5 text-center bg-transparent border rounded border-gray-200 dark:border-gray-700 outline-none active:outline-none"
+  />
 </template>
